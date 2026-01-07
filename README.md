@@ -44,6 +44,8 @@ Start the container
 docker compose up -d
 ```
 
+The entities will be added to Home Assistant automatically if [MQTT Discovery](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery) is enabled.
+
 ## Build Locally
 
 You can build the Docker image locally with the following commands:

@@ -24,7 +24,7 @@ class KamstrupMqttPublisher:
         avail_topic = self.topic_availability()
 
         device = {
-            "identifiers": [f"kamstrup_{self.s.address}"],
+            "identifiers": [f"kamstrup_multical"],
             "name": f"Kamstrup Multical",
             "manufacturer": "Kamstrup",
             "model": "Kamstrup Multical",

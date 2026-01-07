@@ -1,0 +1,13 @@
+services:
+  kamstrup_mqtt:
+    build: .
+    container_name: kamstrup_mqtt
+    restart: unless-stopped
+    devices:
+      - "/dev/ttyUSB1:/dev/ttyUSB0"
+    environment:
+      MQTT_HOST: "192.168.68.1"
+      MQTT_PORT: "1883"
+      MQTT_USER: "mqttuser"
+      MQTT_PASS: "mqttpass"
+      MBUS_ADDRESS: 0

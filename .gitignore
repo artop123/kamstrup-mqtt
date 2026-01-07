@@ -63,7 +63,6 @@ debug.log
 # ---- Docker ----
 # Ignore local docker files and build artifacts
 Dockerfile.*
-docker-compose*.yml
 .docker/
 docker-compose.override.yml
 

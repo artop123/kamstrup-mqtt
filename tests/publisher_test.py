@@ -20,7 +20,7 @@ def test_topic_helpers():
         parity="E",
         stopbits=1,
         timeout=0.5,
-        publish_interval=60,
+        publish_interval=-5,
     )
     pub = KamstrupMqttPublisher(s)
     assert (

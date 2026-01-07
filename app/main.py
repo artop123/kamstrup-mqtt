@@ -39,12 +39,12 @@ def main():
 
     # Keep alive
     while True:
-        data = kamstrup_client.read_simple()
         try:
+            data = kamstrup_client.read_simple()
             pub.publish(data)
         except Exception as e:
-            print(f"MQTT publish failed: {e}")
-            
+            print(f"Read/publish failed: {e}")
+
         time.sleep(s.publish_interval)
 
 if __name__ == "__main__":

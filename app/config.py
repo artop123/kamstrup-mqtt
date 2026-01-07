@@ -27,6 +27,9 @@ class Settings:
 
 
 def load_settings() -> Settings:
+    publish_interval = int(os.getenv("PUBLISH_INTERVAL", "60"))
+    publish_interval = max(10, publish_interval)  # Minimum 10s
+    
     return Settings(
         mqtt_host=os.getenv("MQTT_HOST", "localhost"),
         mqtt_port=int(os.getenv("MQTT_PORT", "1883")),
@@ -38,7 +41,7 @@ def load_settings() -> Settings:
         ha_discovery_prefix=os.getenv("HA_DISCOVERY_PREFIX", "homeassistant"),
         avail_online=os.getenv("AVAIL_ONLINE", "online"),
         avail_offline=os.getenv("AVAIL_OFFLINE", "offline"),
-        publish_interval=int(os.getenv("PUBLISH_INTERVAL", "60")),
+        publish_interval=publish_interval,
         port=os.getenv("MBUS_PORT", "/dev/ttyUSB0"),
         address=int(os.getenv("MBUS_ADDRESS", "1")),
         baudrate=int(os.getenv("MBUS_BAUDRATE", "9600")),

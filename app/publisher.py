@@ -25,9 +25,9 @@ class KamstrupMqttPublisher:
 
         device = {
             "identifiers": [f"kamstrup_{self.s.address}"],
-            "name": f"Kamstrup #{self.s.address}",
+            "name": f"Kamstrup Multical (#{self.s.address})",
             "manufacturer": "Kamstrup",
-            "model": "Kamstrup",
+            "model": "Kamstrup Multical",
         }
 
         sensors = {
@@ -74,7 +74,7 @@ class KamstrupMqttPublisher:
             "temperature_difference": {
                 "name": "Temperature difference",
                 "value_template": "{{ value_json.temperature_difference_k | default(0) | float | round(2) }}",
-                "unit": "K",
+                "unit": "°C",
                 "device_class": "temperature",
                 "state_class": "measurement",
             },
@@ -136,7 +136,7 @@ class KamstrupMqttPublisher:
         }
 
         for key, cfg in sensors.items():
-            unique_id = f"kamstrup_{self.s.address}_{key}"
+            unique_id = f"kamstrup_{key}"
             topic = f"{self.s.ha_discovery_prefix}/sensor/{unique_id}/config"
 
             payload = {
@@ -191,7 +191,7 @@ class KamstrupMqttPublisher:
             self.publish_ha_discovery()
             self.publish_online()
 
-        def on_disconnect(_client, _userdata, reason_code, _properties=None):
+        def on_disconnect(_client, _userdata, disconnect_flags, reason_code, properties):
             print(f"MQTT disconnected, reason_code={reason_code} (will retry)")
 
         client.on_connect = on_connect

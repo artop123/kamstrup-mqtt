@@ -25,7 +25,7 @@ class KamstrupMqttPublisher:
 
         device = {
             "identifiers": [f"kamstrup_{self.s.address}"],
-            "name": f"Kamstrup Multical (#{self.s.address})",
+            "name": f"Kamstrup Multical",
             "manufacturer": "Kamstrup",
             "model": "Kamstrup Multical",
         }
@@ -141,6 +141,7 @@ class KamstrupMqttPublisher:
 
             payload = {
                 "name": cfg["name"],
+                "object_id": f"kamstrup_multical_{key}",
                 "unique_id": unique_id,
                 "state_topic": base_json_topic,
                 "value_template": cfg["value_template"],

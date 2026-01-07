@@ -1,3 +1,4 @@
 pytest
 pymeterbus
 pyserial
+paho-mqtt>=1.6

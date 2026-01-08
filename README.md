@@ -46,6 +46,8 @@ docker compose up -d
 
 The entities will be added to Home Assistant automatically if [MQTT Discovery](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery) is enabled.
 
+See [statistics.md](statistics.md) if you need to migrate statistics from an old sensor.
+
 ## Build Locally
 
 You can build the Docker image locally with the following commands:
@@ -83,3 +85,4 @@ If communication fails, verify the M-Bus address and serial parameters.
 | `HA_DISCOVERY_PREFIX` | Home Assistant MQTT discovery prefix. Home Assistant listens on this prefix for auto-discovery configs. | `homeassistant` |
 | `AVAIL_ONLINE` | Payload sent to availability topics when the publisher/tag is online. | `online` |
 | `AVAIL_OFFLINE` | Payload sent to availability topics when the publisher/tag is offline. | `offline` |
+| `TZ` | Timezone for log messages (eg. `Europe/Helsinki`) | `Etc/UTC` |

@@ -1,7 +1,7 @@
 import json
 import paho.mqtt.client as mqtt
 from typing import Optional
-from .config import Settings
+from .config import Settings, write_log
 
 class KamstrupMqttPublisher:
     def __init__(self, settings: Settings):
@@ -183,7 +183,7 @@ class KamstrupMqttPublisher:
         client.reconnect_delay_set(min_delay=1, max_delay=60)
 
         def on_connect(_client, _userdata, _flags, reason_code, _properties=None):
-            print(f"MQTT connected, reason_code={reason_code}")
+            write_log(f"MQTT connected, reason_code={reason_code}")
 
             # Bridge online
             _client.publish(bridge_avail, self.s.avail_online, qos=1, retain=True)
@@ -193,7 +193,7 @@ class KamstrupMqttPublisher:
             self.publish_online()
 
         def on_disconnect(_client, _userdata, disconnect_flags, reason_code, properties):
-            print(f"MQTT disconnected, reason_code={reason_code} (will retry)")
+            write_log(f"MQTT disconnected, reason_code={reason_code} (will retry)")
 
         client.on_connect = on_connect
         client.on_disconnect = on_disconnect

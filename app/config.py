@@ -1,5 +1,11 @@
 import os
 from dataclasses import dataclass
+from datetime import datetime
+
+def write_log(message: str):
+    time = datetime.now().isoformat(sep=" ", timespec="seconds")
+    message = f"{time} {message}"
+    print(message)
 
 @dataclass(frozen=True)
 class Settings:
